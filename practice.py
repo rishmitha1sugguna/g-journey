@@ -33,9 +33,13 @@ print dict.
 
 def count_words(sentence):
     
-    words = sentence.lower().split()
+
+    
+    words = sentence.lower().replace(",", "").replace(".","").split()
     
     counts = {}
+    
+    
     
     for word in words:
         
@@ -45,7 +49,38 @@ def count_words(sentence):
         else: 
             counts[word] = 1
             
-    print(counts)
+    return counts
     
     
 count_words("I like This")
+
+
+'''
+
+try:
+    with open("notes.txt") as f:
+     text = f.read()
+    print("Done")
+
+except FileNotFoundError:
+    print("The File's missing bro!")
+    
+finally: 
+    
+    print("Carring on")
+    
+'''
+
+def count_words_in_file(path):
+    try:
+        with open(path) as f:
+            text = f.read()
+        return count_words(text)          # use your count_words function on the text
+    except FileNotFoundError:             # the error for a missing file
+        print("Sorry, couldn't find", path)
+        return {}        # an empty dictionary
+
+
+print(count_words_in_file("notes.txt"))
+print(count_words_in_file("missing.txt"))
+print("Program keeps running!")

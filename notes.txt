@@ -1,0 +1,3 @@
+The aim of the module is to acquaint students with the principles and practice of digital communications - from the fundamental basis of communication to how signals are represented and processed.
+The module develops an analytical approach to problems in communication design and operation, grounded in elements of communication theory sufficient to give students an understanding of the problems that affect its reliability and efficiency.
+It introduces the theory and implementation of digital signal processing approaches, including the representation of signals in communication systems, filtering techniques and the applications of digital signal processing.
