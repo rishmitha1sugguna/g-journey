@@ -71,6 +71,7 @@ finally:
     
 '''
 
+'''
 def count_words_in_file(path):
     try:
         with open(path) as f:
@@ -84,3 +85,32 @@ def count_words_in_file(path):
 print(count_words_in_file("notes.txt"))
 print(count_words_in_file("missing.txt"))
 print("Program keeps running!")
+'''
+
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.grades = []
+        
+    def add_grade(self, grade):
+        self.grades.append(grade)
+        
+    def average_grade(self):
+        sum = 0
+        for i in self.grades: 
+            sum = i + sum
+            number = len(self.grades)
+            
+        average = sum/number
+        return average
+            
+        
+
+        
+
+s1 = Student("Rish")
+s1.add_grade(70)
+s1.add_grade(80)
+print(s1.grades)
+print(s1.average_grade())
+
