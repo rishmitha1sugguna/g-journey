@@ -1,0 +1,51 @@
+'''
+
+sentence = "I Love Python and I love coding"
+new_sentence = sentence.lower().split()
+
+print(len(new_sentence))
+
+counts = {}
+counts["love"] = 'Asa'
+print(counts)
+
+counts["python"] = 1
+print(counts)
+
+counts["love"] = counts["love"] 
+print(counts)
+
+'''
+
+'''
+
+I'm going to a make a word counter now. SO my goal is to take any sentence, and then turn that into a countsionary that contains key value 
+pairs of how many times each word appears. make an empty dict.
+
+
+First we lower all letters, then we split it into a list. Then use a for loop, go through each item in the list, and then 
+if that word insnt in the dict, add it and put value as 1, if its in the dict, then make value + 1. 
+
+after loop ends
+
+print dict.
+'''
+
+def count_words(sentence):
+    
+    words = sentence.lower().split()
+    
+    counts = {}
+    
+    for word in words:
+        
+        if word in counts: 
+            counts[word] = counts[word] + 1
+            
+        else: 
+            counts[word] = 1
+            
+    print(counts)
+    
+    
+count_words("I like This")
