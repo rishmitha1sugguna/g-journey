@@ -1,6 +1,6 @@
 import csv
 from typing import Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 
 
@@ -19,4 +19,12 @@ with open("reviews.csv") as f:
     
         break
         
+fake_reply = '{"sentiment": "negative", "topic": "cold_food", "severity": "high", "summary": "Order arrived an hour late."}'
+try:
+    result = ReviewResult.model_validate_json(fake_reply)
+    print(result)
+except ValidationError:
+    print("Skipping this review")
+
+
 
