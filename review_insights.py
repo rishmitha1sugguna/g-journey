@@ -26,11 +26,12 @@ Do not include any other text."""
 def classify_review(review_text):
     response = client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=200,
+        max_tokens=1000,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": review_text}],
     )
     
+    print("stop reason:", response.stop_reason)
     for block in response.content:
         if block.type == "text":
             return block.text
@@ -39,6 +40,12 @@ with open("reviews.csv") as f:
     
     reader = csv.DictReader(f)
     for row in reader:
+        if not row["review_text"].strip():
+            print(row["review_id"], "Empty Review, skipping")
+            continue
+            
+                
+                
         reply = classify_review(row["review_text"])
         
         try:
@@ -46,9 +53,9 @@ with open("reviews.csv") as f:
             print(row["review_id"], result)
         
         except ValidationError:
-            print(row["review_id"], "Invalid AI reply, skipping")
+            print(row["review_id"], "Invalid AI reply, skipping", reply)
     
-        break
+       
         
 
 
