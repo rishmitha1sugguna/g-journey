@@ -40,17 +40,18 @@ with open("reviews.csv") as f:
     reader = csv.DictReader(f)
     for row in reader:
         reply = classify_review(row["review_text"])
-        print(row["review_text"])
-        print(reply)
+        
+        try:
+            result = ReviewResult.model_validate_json(reply)
+            print(row["review_id"], result)
+        
+        except ValidationError:
+            print(row["review_id"], "Invalid AI reply, skipping")
     
         break
         
-fake_reply = '{"sentiment": "negative", "topic": "cold_food", "severity": "high", "summary": "Order arrived an hour late."}'
-try:
-    result = ReviewResult.model_validate_json(fake_reply)
-    print(result)
-except ValidationError:
-    print("Skipping this review")
+
+
 
 
 
