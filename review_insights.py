@@ -39,9 +39,9 @@ def classify_review(review_text):
    
         
 
-def countBy(someInput, field):
+def count_by(filename, field):
     count = {}
-    for r in someInput:
+    for r in filename:
         if r[field] in count:
             count[r[field]] = count[r[field]] + 1
          
@@ -52,15 +52,15 @@ def countBy(someInput, field):
     
 
 
-def city_count(someInput, filter, value):
+def city_count(filename, column, value):
 
-    with open(someInput) as g:
+    with open(filename) as g:
         
         reader2 = csv.DictReader(g)
         
         counts = {}
         for row in reader2:
-            if row[filter] == value:
+            if row[column] == value:
                 if row["city"] in counts:
                     counts[row["city"]] = counts[row["city"]] + 1
                 
@@ -106,8 +106,8 @@ def main():
         writer.writerows(results)
 
     print("Wrote results.csv")
-    print(countBy(results, "topic"))
-    print(countBy(results, "sentiment"))
+    print(count_by(results, "topic"))
+    print(count_by(results, "sentiment"))
     print(city_count("results.csv", "sentiment", "negative"))
 
 
