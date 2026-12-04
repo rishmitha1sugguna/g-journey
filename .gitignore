@@ -1,2 +1,7 @@
 .venv/
 .env
+results.csv
+__pycache__
+.pytest_cache
+results.csv
+pydantic_practice.py
