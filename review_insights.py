@@ -39,6 +39,7 @@ def classify_review(review_text):
 with open("reviews.csv") as f:
     
     reader = csv.DictReader(f)
+    results = []
     for row in reader:
         if not row["review_text"].strip():
             print(row["review_id"], "Empty Review, skipping")
@@ -51,11 +52,23 @@ with open("reviews.csv") as f:
         try:
             result = ReviewResult.model_validate_json(reply)
             print(row["review_id"], result)
+            row_data = result.model_dump()
+            row_data["review_id"] = row["review_id"]
+            results.append(row_data)
+            
+            
         
         except ValidationError:
             print(row["review_id"], "Invalid AI reply, skipping", reply)
     
-       
+columns = ["review_id", "sentiment", "topic", "severity", "summary"]
+
+with open("results.csv", "w", newline="") as out:
+    writer = csv.DictWriter(out, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(results)
+
+print("Wrote results.csv")       
         
 
 
