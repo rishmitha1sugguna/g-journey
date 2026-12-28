@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ValidationError
 from dotenv import load_dotenv
 import anthropic
+import sqlite3
 
 
 
@@ -72,11 +73,44 @@ def city_count(filename, column, value):
     
 
 def main():
+    
+    con = sqlite3.connect("reviewspipeline.db")
+    cur = con.cursor()
+    
+    cur.execute( """
+                CREATE TABLE IF NOT EXISTS reviews (
+                    reviewID TEXT PRIMARY KEY,
+                    date TEXT,
+                    platform TEXT,
+                    city TEXT, 
+                    rating INTEGER,
+                    review_text TEXT,
+                    sentiment TEXT, 
+                    severity TEXT, 
+                    topic TEXT,
+                    summary TEXT
+                
+                )
+                """
+
+    )
     with open("reviews.csv") as f:
     
         reader = csv.DictReader(f)
         results = []
+        
         for row in reader:
+            cur.execute("""
+                        INSERT OR REPLACE INTO reviews (
+                            reviewID, date, platform, city, rating, review_text) VALUES 
+                            (?,?,?,?,?,?)
+                        
+                        """, (row["review_id"], row["date"], row["platform"], row["city"], 
+                              row["rating"], row["review_text"])
+            )
+            
+            con.commit()
+            
             if not row["review_text"].strip():
                 print(row["review_id"], "Empty Review, skipping")
                 continue
@@ -93,11 +127,22 @@ def main():
                 row_data["city"] = row["city"]
                 results.append(row_data)
                 
+                cur.execute(""" 
+                            UPDATE reviews SET sentiment = ?,
+                            severity = ?,
+                            topic = ?,
+                            summary = ?
+                            WHERE reviewID = ?
+                            """, (row_data["sentiment"], row_data["severity"], row_data["topic"], 
+                            row_data["summary"], row_data["review_id"])
+                            )
+                
                 
             
             except ValidationError:
                 print(row["review_id"], "Invalid AI reply, skipping", reply)
     
+            con.commit()
     columns = ["review_id", "sentiment", "topic", "severity", "summary", "city"]
 
     with open("results.csv", "w", newline="") as out:
@@ -109,6 +154,8 @@ def main():
     print(count_by(results, "topic"))
     print(count_by(results, "sentiment"))
     print(city_count("results.csv", "sentiment", "negative"))
+    
+    con.close()
 
 
 if __name__ == "__main__":
