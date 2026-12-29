@@ -18,4 +18,10 @@ def test_bad_model_reply(monkeypatch)   :
     assert response.status_code == 502
     
 
-
+def test_stats():
+    response = client.get("/stats")
+    
+    pythondict = response.json()
+    
+    assert response.status_code == 200
+    assert "sentiment" in pythondict and "topic" in pythondict and "city" in pythondict
